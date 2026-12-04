@@ -158,7 +158,6 @@ img, canvas { max-width: 100%; }
 .related-course h2 { font-size: 1.2rem; margin-bottom: .45rem; }
 .related-course p:last-child { max-width: 63ch; margin: 0; color: var(--muted); font-size: .88rem; }
 .related-course > a { display: inline-flex; align-items: center; gap: .25rem; }
-.course-history { margin: 19px 0 0; color: var(--muted); font-size: .85rem; }
 .text-link { font-size: .83rem; font-weight: 700; }
 .breadcrumb { color: var(--muted); display: flex; gap: .55rem; align-items: center; margin-bottom: 18px; font-size: .82rem; }
 .page-intro { margin-bottom: 25px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
