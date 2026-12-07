@@ -172,17 +172,18 @@ img, canvas { max-width: 100%; }
 .course-recap > section > p { max-width: 72ch; }
 .recap-midterms, .recap-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: .8rem; }
 .recap-midterms > div, .recap-testimonial { padding: clamp(.8rem, 2vw, 1.2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--sidebar); }
-.recap-midterms p, .course-recap blockquote p { margin: 0; }
-.course-recap blockquote { margin: 0; }
+.course-recap blockquote, .course-recap blockquote p { margin: 0; }
 .recap-quotes blockquote { padding: .65rem .85rem; border-inline-start: 3px solid var(--line); }
 .recap-testimonial { border-inline-start: 3px solid var(--purple); }
 .course-recap figcaption { margin-top: .55rem; color: var(--muted); font-size: .875rem; }
-.recap-project-chart { display: grid; gap: .7rem; max-width: 42rem; padding: 0; margin: 0; list-style: none; }
-.recap-project-chart li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: .25rem .75rem; }
-.recap-project-value { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 .5rem; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-.recap-project-value strong { min-width: 3.2rem; color: var(--diploma); text-align: end; }
-.recap-project-track { grid-column: 1 / -1; overflow: hidden; height: .55rem; border-radius: 4px; background: var(--tint); }
-.recap-project-track span { display: block; height: 100%; border-radius: inherit; background: var(--purple); }
+.recap-bar-chart { display: grid; gap: .7rem; max-width: 42rem; padding: 0; margin: 0; list-style: none; }
+.recap-bar-chart li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: .25rem .75rem; }
+.recap-bar-value { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 .5rem; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.recap-bar-value strong { min-width: 3.2rem; color: var(--diploma); text-align: end; }
+.recap-bar-track { grid-column: 1 / -1; overflow: hidden; height: .55rem; border-radius: 4px; background: var(--tint); }
+.recap-bar-track span { display: block; height: 100%; border-radius: inherit; background: var(--purple); }
+.recap-midterms .recap-bar-value strong { min-width: 2.05rem; }
+.recap-midterms .recap-bar-track { background: var(--line); }
 .recap-photos { display: grid; grid-template-columns: minmax(0, 2.65fr) minmax(0, 1.15fr); gap: 12px; }
 .recap-photos img { display: block; width: 100%; height: auto; border-radius: 8px; object-fit: cover; }
 .recap-photo-group { aspect-ratio: 2.65; object-position: 50% 68%; }
