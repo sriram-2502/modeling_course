@@ -2,6 +2,17 @@
 title: Fall 2026 Recap
 summary: Student feedback, final project choices, and end-of-semester photos from ME 3050 at Clemson University.
 permalink: /course-recaps/fall-2026/
+midterm_surveys:
+  - title: Before Midterm 1
+    respondents: 37
+    results:
+      - {label: Unsure or lacked confidence about preparation, count: 24}
+      - {label: Asked for practice problems with solutions, count: 21}
+  - title: Before Midterm 2
+    respondents: 37
+    results:
+      - {label: Noticed more examples connecting equations to physical systems, count: 20}
+      - {label: Noticed more helpful intermediate steps in worked examples, count: 17}
 project_respondents: 45
 project_choices:
   - {topic: Vehicle suspension, count: 25}
@@ -20,15 +31,23 @@ project_choices:
   <section aria-labelledby="recap-midterms">
     <h2 id="recap-midterms">Between the midterms</h2>
     <div class="recap-midterms">
+      {% for survey in page.midterm_surveys %}
       <div>
-        <h3>Before Midterm 1</h3>
-        <p><strong>24 of 37</strong> respondents were unsure or lacked confidence about their preparation. The most requested support was practice problems with solutions, chosen by <strong>21 of 37</strong>.</p>
+        <h3>{{ survey.title }}</h3>
+        <ul class="recap-bar-chart" role="list">
+          {% for result in survey.results %}
+          {% assign share = result.count | times: 100.0 | divided_by: survey.respondents %}
+          <li>
+            <span>{{ result.label }}</span>
+            <span class="recap-bar-value">{{ result.count }} of {{ survey.respondents }} <strong>{{ share | round }}%</strong></span>
+            <span class="recap-bar-track" aria-hidden="true"><span style="width: {{ share | round: 1 }}%"></span></span>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
-      <div>
-        <h3>Before Midterm 2</h3>
-        <p><strong>20 of 37</strong> respondents noticed more examples connecting equations to physical systems. <strong>17 of 37</strong> noticed more helpful intermediate steps in worked examples. Students could select more than one improvement.</p>
-      </div>
+      {% endfor %}
     </div>
+    <p>Practice problems with solutions were the most requested support before Midterm 1. In the Midterm 2 survey, respondents could select more than one improvement.</p>
     <p>Reported confidence was similar across the surveys, at 35% before Midterm 1 and 37% before Midterm 2.</p>
   </section>
 
@@ -45,13 +64,13 @@ project_choices:
   <section aria-labelledby="recap-projects">
     <h2 id="recap-projects">Final project choices</h2>
     <p>The chart shows the latest topic selection from each of the {{ page.project_respondents }} students who responded to the project survey.</p>
-    <ul class="recap-project-chart" role="list">
+    <ul class="recap-bar-chart" role="list">
       {% for choice in page.project_choices %}
       {% assign share = choice.count | times: 100.0 | divided_by: page.project_respondents | round: 1 %}
       <li>
         <span>{{ choice.topic }}</span>
-        <span class="recap-project-value">{{ choice.count }} students <strong>{{ share }}%</strong></span>
-        <span class="recap-project-track" aria-hidden="true"><span style="width: {{ share }}%"></span></span>
+        <span class="recap-bar-value">{{ choice.count }} students <strong>{{ share }}%</strong></span>
+        <span class="recap-bar-track" aria-hidden="true"><span style="width: {{ share }}%"></span></span>
       </li>
       {% endfor %}
     </ul>
