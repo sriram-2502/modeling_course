@@ -4,4 +4,5 @@
 - {title: Exam study guide, path: /exams/, key: exams, icon: document}
 - {title: Assignments, path: /assignments/, key: assignments, icon: clipboard}
 - {title: Projects, path: /projects/, key: projects, icon: folder}
+- {title: Fall 2026 Recap, path: /course-recaps/fall-2026/, key: fall-2026-recap, icon: calendar}
 
