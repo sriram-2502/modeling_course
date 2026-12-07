@@ -13,6 +13,13 @@ midterm_surveys:
     results:
       - {label: Noticed more examples connecting equations to physical systems, count: 20}
       - {label: Noticed more helpful intermediate steps in worked examples, count: 17}
+think_pair_share_survey:
+  respondents: 37
+  preferences:
+    - {label: More often, count: 2}
+    - {label: Keep it once a week, count: 20}
+    - {label: Less often, count: 10}
+    - {label: No sessions, count: 5}
 project_respondents: 45
 project_choices:
   - {topic: Vehicle suspension, count: 25}
@@ -49,7 +56,25 @@ project_choices:
     </div>
     <p>Practice problems with solutions were the most requested support before Midterm 1. In the Midterm 2 survey, respondents could select more than one improvement.</p>
     <p>Reported confidence was similar across the surveys, at 35% before Midterm 1 and 37% before Midterm 2.</p>
+  </section>
+
+  <section aria-labelledby="ai-think-pair-share">
+    <h2 id="ai-think-pair-share">AI Think–Pair–Share</h2>
+    <p>In this 10-minute activity, students answered a modeling question on their own, used one AI prompt to brainstorm, then compared ideas with a partner and wrote down a takeaway in their own words.</p>
+    <p>Starting with their own answer gave students a basis for checking AI suggestions against their understanding of the physical system.</p>
     <p><a href="{{ '/materials/activities/ai-think-pair-share-template.docx' | relative_url }}" download>Download the AI Think–Pair–Share classroom template (Word)</a></p>
+    <h3 id="think-pair-share-feedback">How often students wanted the activity</h3>
+    <p>In the survey before Midterm 1, {{ page.think_pair_share_survey.respondents }} students answered this question about the rest of the course.</p>
+    <ul class="recap-bar-chart" role="list" aria-labelledby="think-pair-share-feedback">
+      {% for preference in page.think_pair_share_survey.preferences %}
+      {% assign share = preference.count | times: 100.0 | divided_by: page.think_pair_share_survey.respondents | round: 1 %}
+      <li>
+        <span>{{ preference.label }}</span>
+        <span class="recap-bar-value">{{ preference.count }} of {{ page.think_pair_share_survey.respondents }} <strong>{{ share }}%</strong></span>
+        <span class="recap-bar-track" aria-hidden="true"><span style="width: {{ share }}%"></span></span>
+      </li>
+      {% endfor %}
+    </ul>
   </section>
 
   <section aria-labelledby="recap-website">
