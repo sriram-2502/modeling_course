@@ -1,0 +1,78 @@
+---
+title: Fall 2026 Recap
+summary: Student feedback, final project choices, and end-of-semester photos from ME 3050 at Clemson University.
+permalink: /course-recaps/fall-2026/
+project_respondents: 45
+project_choices:
+  - {topic: Vehicle suspension, count: 25}
+  - {topic: Vehicle lateral dynamics, count: 13}
+  - {topic: Humanoid balance, count: 3}
+  - {topic: Quadruped robot disturbances, count: 2}
+  - {topic: Robot arm behavior, count: 2}
+---
+<article class="course-recap">
+  <header class="page-intro">
+    <p class="breadcrumb"><a href="{{ '/#instructor-bio' | relative_url }}">Course Overview</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">What students told me about learning system dynamics in ME 3050 at Clemson University, and the projects they chose to close out the semester.</p>
+  </header>
+
+  <section aria-labelledby="recap-midterms">
+    <h2 id="recap-midterms">Between the midterms</h2>
+    <div class="recap-midterms">
+      <div>
+        <h3>Before Midterm 1</h3>
+        <p><strong>24 of 37</strong> respondents were unsure or lacked confidence about their preparation. The most requested support was practice problems with solutions, chosen by <strong>21 of 37</strong>.</p>
+      </div>
+      <div>
+        <h3>Before Midterm 2</h3>
+        <p><strong>20 of 37</strong> respondents noticed more examples connecting equations to physical systems. <strong>17 of 37</strong> noticed more helpful intermediate steps in worked examples. Students could select more than one improvement.</p>
+      </div>
+    </div>
+    <p>Reported confidence was similar across the surveys, at 35% before Midterm 1 and 37% before Midterm 2.</p>
+  </section>
+
+  <section aria-labelledby="recap-website">
+    <h2 id="recap-website">Course website feedback</h2>
+    <p>All <strong>25 survey respondents</strong> said the website helped them understand the course material. Students singled out the interactive simulations and having exam review resources in one place.</p>
+    <div class="recap-quotes">
+      <blockquote><p>“The aspects I found most helpful were the simulations, which explain what is physically happening.”</p></blockquote>
+      <blockquote><p>“Having all the information for the final exam review on one webpage makes it very easy to see what I need to prepare for and to find resources.”</p></blockquote>
+    </div>
+    <p>One student suggested adding a short explanation after each prediction to show how the equations account for what happens in the simulation.</p>
+  </section>
+
+  <section aria-labelledby="recap-projects">
+    <h2 id="recap-projects">Final project choices</h2>
+    <p>The chart shows the latest topic selection from each of the {{ page.project_respondents }} students who responded to the project survey.</p>
+    <ul class="recap-project-chart" role="list">
+      {% for choice in page.project_choices %}
+      {% assign share = choice.count | times: 100.0 | divided_by: page.project_respondents | round: 1 %}
+      <li>
+        <span>{{ choice.topic }}</span>
+        <span class="recap-project-value">{{ choice.count }} students <strong>{{ share }}%</strong></span>
+        <span class="recap-project-track" aria-hidden="true"><span style="width: {{ share }}%"></span></span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="recap-note">
+    <h2 id="recap-note">A note from a student</h2>
+    <figure class="recap-testimonial">
+      <blockquote><p>“I just wanted to say thank you for making the class enjoyable and providing plenty of examples and help when needed this semester.”</p></blockquote>
+      <figcaption>Fall 2026 student, end-of-semester email</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="recap-photos">
+    <h2 id="recap-photos">Class photos</h2>
+    <figure>
+      <div class="recap-photos">
+        <img class="recap-photo-group" src="{{ '/assets/images/course-recaps/fall-2026-class.webp' | relative_url }}" alt="ME 3050 students standing together at the front of the classroom" width="1336" height="905" loading="lazy">
+        <img class="recap-photo-selfie" src="{{ '/assets/images/course-recaps/fall-2026-selfie.webp' | relative_url }}" alt="The instructor and students posing for a group selfie in Earle Hall" width="1200" height="1600" loading="lazy">
+      </div>
+      <figcaption>ME 3050 class photos taken <time datetime="2026-12-03">December 3, 2026</time>, in Earle Hall 100 at Clemson University.</figcaption>
+    </figure>
+  </section>
+</article>
